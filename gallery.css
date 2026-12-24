@@ -1,0 +1,350 @@
+/* ═══════════════════════════════════════════════════════════
+   Phòng ảnh kỷ niệm 3D — Pure CSS 3D Carousel (Nhẹ CPU/GPU)
+   ═══════════════════════════════════════════════════════════ */
+
+.gallery-body {
+  overflow-x: hidden;
+  min-height: 100svh;
+}
+
+.gallery-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+}
+
+.gallery-topbar .pill-btn {
+  border-color: rgba(246, 216, 168, 0.3);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill-btn--wine {
+  background: rgba(158, 59, 51, 0.72);
+  border-color: rgba(243, 207, 160, 0.34);
+  color: var(--ivory);
+}
+
+.gallery-stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: max(82px, env(safe-area-inset-top) + 64px) 16px max(36px, env(safe-area-inset-bottom) + 24px);
+}
+
+.gallery-header {
+  text-align: center;
+  max-width: 520px;
+}
+
+.gal-title {
+  margin-top: 8px;
+  font-size: clamp(1.65rem, 5vw, 2.3rem);
+}
+
+.gal-subtitle {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--ivory-muted);
+}
+
+/* ── 3D Scene ── */
+.scene-wrap {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.carousel-viewport {
+  width: 100%;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  perspective-origin: 50% 46%;
+  overflow: visible;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.carousel-viewport:active {
+  cursor: grabbing;
+}
+
+.carousel-ring {
+  position: relative;
+  width: 240px;
+  height: 360px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.memory-card-3d {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  border: 1px solid rgba(246, 216, 168, 0.34);
+  background: linear-gradient(155deg, rgba(54, 34, 29, 0.96) 0%, rgba(24, 42, 34, 0.97) 100%);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 242, 218, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  will-change: transform, opacity;
+  padding: 0;
+  color: var(--ivory);
+  text-align: left;
+  font-family: inherit;
+}
+
+.memory-card-3d.is-front {
+  border-color: var(--gold);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(246, 216, 168, 0.12),
+    inset 0 1px 0 rgba(255, 242, 218, 0.14);
+}
+
+.card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 25%, rgba(243, 207, 160, 0.22), rgba(158, 59, 51, 0.16) 55%, rgba(20, 17, 16, 0.9));
+  display: grid;
+  place-items: center;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.postcard-art {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.postcard-icon {
+  font-size: 2.1rem;
+  color: var(--gold);
+  opacity: 0.92;
+}
+
+.postcard-stamp {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 239, 230, 0.72);
+  border: 1px dashed rgba(243, 207, 160, 0.36);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.card-meta {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.card-date {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--ivory);
+  display: -webkit-box;
+  /* Sử dụng cú pháp chuẩn thay vì thuộc tính cũ -webkit- */
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-place {
+  font-size: 0.75rem;
+  color: var(--ivory-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Controls ── */
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.circle-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-line);
+  background: rgba(34, 24, 22, 0.76);
+  color: var(--gold);
+  font-size: 1.55rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.circle-nav-btn:hover {
+  background: rgba(158, 59, 51, 0.36);
+}
+
+.carousel-indicator {
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ivory-muted);
+  min-width: 58px;
+  text-align: center;
+}
+
+.active-caption {
+  max-width: 48ch;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--ivory-muted);
+  min-height: 1.6em;
+  padding: 0 8px;
+}
+
+/* ── Modals (override hidden fade-in directly) ── */
+.gallery-body .modal-backdrop {
+  opacity: 1;
+}
+
+.lb-panel {
+  max-width: 460px;
+  opacity: 1;
+  transform: none;
+  text-align: left;
+  max-height: 88svh;
+  overflow-y: auto;
+}
+
+.modal-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.modal-actions .primary-btn {
+  width: auto;
+  flex: 1;
+}
+
+/* Lightbox */
+.lb-panel {
+  text-align: center;
+}
+
+.lb-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(16, 12, 11, 0.72);
+  border: 1px solid var(--gold-line);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.lb-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lb-meta {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+@media (max-width: 480px) {
+  .gallery-topbar .pill-btn {
+    gap: 5px;
+    padding: 7px 9px;
+    font-size: 0.72rem;
+  }
+
+  .carousel-viewport {
+    height: 320px;
+  }
+
+  .carousel-ring {
+    width: 196px;
+    height: 268px;
+  }
+
+}
+
+/* ═══ Lung linh: khung ảnh polaroid phát sáng ═══ */
+.memory-card-3d { border: 0; border-radius: 10px; padding: 9px 9px 0; background: #fbf4e6; color: #2b2521; }
+.memory-card-3d.is-front { box-shadow: 0 0 0 2px var(--gold), 0 0 44px rgba(255, 200, 110, 0.45), 0 20px 40px rgba(0, 0, 0, 0.5); }
+.memory-card-3d .card-media { border-radius: 4px; flex-shrink: 1; min-height: 0; }
+.memory-card-3d .card-meta { flex: none; text-align: center; padding: 8px 4px 10px; }
+.memory-card-3d .card-date { color: #96242a; }
+.memory-card-3d .card-title { color: #2b2521; }
+.memory-card-3d .card-place { color: #6b5d52; }
+.circle-nav-btn { box-shadow: 0 0 18px rgba(255, 200, 110, 0.25); }
+.lb-media { border: 8px solid #fbf4e6; border-radius: 8px; box-shadow: 0 0 30px rgba(255, 200, 110, 0.3); }
+.gallery-body .lb-panel { max-height: calc(100svh - 24px); padding: 16px 16px 18px; }
+.gallery-body .lb-media:has(img) { aspect-ratio: auto; flex-shrink: 0; }
+.gallery-body .lb-media img { width: 100%; height: auto; max-height: 68svh; object-fit: contain; }

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#141110" />
+  <title>Phòng ảnh kỷ niệm 3D — Mèo Con &amp; Chú Ong</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./gallery.css" />
+</head>
+<body class="gallery-body">
+  <div class="ambient-glow glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom" aria-hidden="true"></div>
+
+  <!-- Thanh điều hướng trên -->
+  <header class="gallery-topbar">
+    <a id="back-link" class="pill-btn pill-btn--gold spring-btn" href="./index.html">
+      <span id="back-label">← Quay lại thiệp</span>
+    </a>
+    <div class="topbar-actions">
+      <button id="auto-rotate-btn" class="pill-btn" type="button" aria-pressed="true">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span id="auto-rotate-label">Tự xoay</span>
+      </button>
+      <button id="gallery-music-toggle" class="pill-btn" type="button" aria-pressed="false" hidden>
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span id="gallery-music-label">Bật nhạc</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="gallery-stage">
+    <section class="gallery-header">
+      <p class="eyebrow" id="gal-eyebrow"></p>
+      <h1 class="display-title gal-title" id="gal-title"></h1>
+      <p class="gal-subtitle" id="gal-subtitle"></p>
+    </section>
+
+    <!-- Sân khấu 3D Carousel -->
+    <section class="scene-wrap" aria-label="Vòng xoay ảnh kỷ niệm 3D">
+      <div id="carousel-viewport" class="carousel-viewport" tabindex="0">
+        <div id="carousel-ring" class="carousel-ring"></div>
+      </div>
+
+      <div class="carousel-controls">
+        <button id="prev-btn" class="circle-nav-btn" type="button" aria-label="Ảnh trước">‹</button>
+        <div class="carousel-indicator">
+          <span id="active-index">1</span> / <span id="total-count">5</span>
+        </div>
+        <button id="next-btn" class="circle-nav-btn" type="button" aria-label="Ảnh sau">›</button>
+      </div>
+      <p id="active-caption" class="active-caption"></p>
+    </section>
+
+  </main>
+
+  <!-- Modal Lightbox Xem lớn -->
+  <div id="lightbox-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="glass-card modal-panel lb-panel">
+      <div id="lb-media" class="lb-media"></div>
+      <p class="lb-meta" id="lb-meta"></p>
+      <h2 class="modal-title" id="lb-title"></h2>
+      <p class="modal-body" id="lb-caption"></p>
+      <div class="modal-actions">
+        <button id="lb-close-btn" class="primary-btn" type="button">Đóng lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./gallery.js"></script>
+</body>
+</html>
